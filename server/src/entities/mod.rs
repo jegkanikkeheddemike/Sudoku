@@ -2,6 +2,6 @@
 
 pub mod prelude;
 
-pub mod daily_challenges;
+pub mod dailychallenges;
 pub mod scores;
 pub mod users;

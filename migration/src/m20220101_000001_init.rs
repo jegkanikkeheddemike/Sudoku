@@ -23,7 +23,7 @@ impl MigrationTrait for Migration {
         manager
             .create_table(
                 Table::create()
-                    .table("DailyChallenges")
+                    .table("dailychallenges")
                     .if_not_exists()
                     .col(
                         date("dato")

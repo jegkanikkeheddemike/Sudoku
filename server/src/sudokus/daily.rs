@@ -7,7 +7,7 @@ use solver::rules::square_rule::SquareRule;
 
 use crate::{
     AppState,
-    entities::{daily_challenges, scores},
+    entities::{dailychallenges, scores},
 };
 
 #[derive(serde::Serialize)]
@@ -30,8 +30,8 @@ pub async fn daily(
 
     let today = chrono::Local::now();
 
-    let challenge = daily_challenges::Entity::find()
-        .filter(daily_challenges::Column::Dato.eq(today.date_naive()))
+    let challenge = dailychallenges::Entity::find()
+        .filter(dailychallenges::Column::Dato.eq(today.date_naive()))
         .one(&state.db)
         .await
         .map_err(|e| axum_anyhow::internal_error("Internal error", &format!("{e:#?}")))?;
@@ -48,7 +48,7 @@ pub async fn daily(
             .unwrap();
             let puzzle = sudoku.to_format();
 
-            let todays_daily = daily_challenges::ActiveModel {
+            let todays_daily = dailychallenges::ActiveModel {
                 dato: Set(today.date_naive()),
                 puzzle: Set(puzzle.clone()),
             };
@@ -60,8 +60,8 @@ pub async fn daily(
                 Err(insert_error) => {
                     // Failed to insert, this means that due to a race condition another request generated
                     // the daily while this request did. We use the other one since it finished first.
-                    let challenge = daily_challenges::Entity::find()
-                        .filter(daily_challenges::Column::Dato.eq(today.date_naive()))
+                    let challenge = dailychallenges::Entity::find()
+                        .filter(dailychallenges::Column::Dato.eq(today.date_naive()))
                         .one(&state.db)
                         .await
                         .map_err(|e| {

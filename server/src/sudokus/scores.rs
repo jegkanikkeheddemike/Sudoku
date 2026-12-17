@@ -10,7 +10,7 @@ use crate::{AppState, entities::scores};
 #[derive(Debug, serde::Deserialize)]
 pub struct AddScore {
     user_id: String,
-    value: i32,
+    value: i64,
     daily_dato: Option<String>,
 }
 

@@ -6,23 +6,23 @@ use sea_orm::entity::prelude::*;
 #[sea_orm(table_name = "scores")]
 pub struct Model {
     #[sea_orm(primary_key)]
-    pub score_id: u64,
+    pub score_id: i64,
     pub user_id: String,
-    pub value: i32,
-    pub submittet: DateTimeUtc,
+    pub value: i64,
+    pub submittet: DateTimeWithTimeZone,
     pub daily_dato: Option<Date>,
 }
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]
 pub enum Relation {
     #[sea_orm(
-        belongs_to = "super::daily_challenges::Entity",
+        belongs_to = "super::dailychallenges::Entity",
         from = "Column::DailyDato",
-        to = "super::daily_challenges::Column::Dato",
+        to = "super::dailychallenges::Column::Dato",
         on_update = "Restrict",
         on_delete = "Restrict"
     )]
-    DailyChallenges,
+    Dailychallenges,
     #[sea_orm(
         belongs_to = "super::users::Entity",
         from = "Column::UserId",
@@ -33,9 +33,9 @@ pub enum Relation {
     Users,
 }
 
-impl Related<super::daily_challenges::Entity> for Entity {
+impl Related<super::dailychallenges::Entity> for Entity {
     fn to() -> RelationDef {
-        Relation::DailyChallenges.def()
+        Relation::Dailychallenges.def()
     }
 }
 

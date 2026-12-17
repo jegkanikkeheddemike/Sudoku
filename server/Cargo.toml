@@ -10,7 +10,7 @@ migration = {path = "../migration"}
 
 futures = "*"
 tokio = {version = "*", features = ["full"]}
-sea-orm = {version = "*", features = ["sqlx-mysql","runtime-tokio-native-tls","macros"]}
+sea-orm = {version = "*", features = ["sqlx-postgres","runtime-tokio-native-tls","macros"]}
 anyhow = "*"
 axum-anyhow = "*"
 axum = {version = "*"}
