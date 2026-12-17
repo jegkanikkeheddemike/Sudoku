@@ -7,7 +7,7 @@ use axum::{
 use migration::{Migrator, MigratorTrait};
 use sea_orm::DatabaseConnection;
 use tower_http::trace::TraceLayer;
-use tracing::info;
+use tracing::{error, info};
 
 mod entities;
 mod sudokus;
@@ -25,6 +25,11 @@ async fn main() {
         .with_level(true)
         .with_line_number(true)
         .init();
+
+    axum_anyhow::on_error(|err| {
+        error!("Error: {err:?}");
+    });
+
     let database_url = env::var("DATABASE_URL").unwrap();
 
     info!("Connecting to db");
